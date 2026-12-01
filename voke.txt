@@ -1,0 +1,20 @@
+PROGRESS
+Day1: Learned how to create a Folder again via terminal using mkdir ie
+mkdir Voke.
+    :Navigated into the folder using cd foldername.
+    :Made a file inside it using the touch file name command
+    :Wrote something into the file - echo "Your text"> your file name.
+    :used cat to see contents in the File above.
+    :Copied the text using cp to copytext into new file cp Oldfile.txt newfile.txt
+    :mv to move the given files to new files 
+    :rm to delete the whole file.
+
+File Permissions in Linux
+For a file in Linux it has several levels ie the Owner Group and Others where
+you can choose who can act on your file ie rwx means one can read write and
+execute but different levels can miss one of the letters said above.
+You can see the format (----) (---) (---) the letters fit into this spaces
+the first one is the file type ie for folders where you will find drwx
+ but the others are only there specifying the read write or execute.
+The owner of the file defines what permissions are given to the groups. ie -rw-r--r-- means the owner can read and write while the group
+(Used in  servers mostly) and other can only read the given file.
