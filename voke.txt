@@ -18,3 +18,4 @@ the first one is the file type ie for folders where you will find drwx
  but the others are only there specifying the read write or execute.
 The owner of the file defines what permissions are given to the groups. ie -rw-r--r-- means the owner can read and write while the group
 (Used in  servers mostly) and other can only read the given file.
+Day2: wrote my first shell script
