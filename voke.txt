@@ -45,3 +45,64 @@ LETTER METHOD: changes only what I name
 
 COMMON NUMBERS
   644 = normal file | 600 = private | 755 = programs | 700 = mine alone
+
+==================================================
+DAY 2 NOTES
+==================================================
+
+1. PATHS
+  /  = from the root of the system (/home/njami/...)
+  ~  = my home folder (/home/njami)
+  no slash = from where I am. "." = here, ".." = one folder up
+  Linux is case-sensitive (Practice is not practice). Tab completes names.
+  cp copies (original stays), mv moves or renames, rmdir removes an EMPTY folder.
+
+2. REDIRECTION
+  >   replaces the whole file (the old content is erased first)
+  >>  appends to the end (old content kept)
+  A command needs a space: echo "hi", not echo"hi"
+
+3. OWNER, GROUP, OTHERS
+  Owner = one user. Group = one named group per file. Others = everyone else.
+  Linux checks owner, then group, then others, and STOPS at the first match.
+  If I am the owner and also in the group, only the owner permissions apply.
+  Example: r--rw-rw- as owner and group member = I cannot write.
+  The owner can always run chmod, even when locked out of the contents.
+  A user can be in many groups. A file has exactly one group.
+  Check with: whoami, id, groups, grep njami /etc/group
+  Powerful groups: sudo (admin), docker (effectively root), adm (read logs).
+  Example: -rw-r----- syslog adm /var/log/syslog. I read it through adm.
+  /etc/shadow holds password hashes and is root-only.
+
+4. GIT AND SCRIPTS
+  git init, git add, git commit -m "msg", git push
+  GitHub needs a personal access token (repo permission), not my password.
+  Never push tokens, passwords or keys. Pushed data stays in the history.
+  push.sh stages voke.txt, commits and pushes: ./push.sh "message"
+  A script needs #!/bin/bash on line 1 and chmod u+x before it will run.
+
+==================================================
+QUIZ 1: PERMISSIONS (8/10, Pass)
+==================================================
+  1. 4,2,1 = r,w,x                       correct
+  2. chmod 640 = rw-r-----               correct
+  3. rwxr-xr-- = 754                     correct
+  4. g+w = give the group write          correct
+  5. o-r on rw-r--r-- = rw-r-----        half: I described it, did not give the result
+  6. 644 to 640 = o-r                    correct
+  7. r--rw-rw- as owner and in group     WRONG: I cannot write. Owner rule matches
+     first and the group rule is never checked.
+  8. Read syslog via the adm group       correct
+  9. Owner all, others nothing = 700     half: I gave rwx------ instead of the number
+  10. Why 604 is odd                     correct: others get more than the group
+
+Lessons from the quiz:
+  - First match wins: owner, then group, then others.
+  - Answer what is asked: number when asked for a number, result when asked for a result.
+
+MISTAKES THAT TAUGHT ME SOMETHING
+  - echo"Hello" without a space = command not found
+  - cd Practice failed because of capital P
+  - ~/practice was a file, not a folder (Not a directory error)
+  - /folder is not the same as ~/folder
+  - > erased my file. >> would have kept it.
