@@ -19,3 +19,29 @@ the first one is the file type ie for folders where you will find drwx
 The owner of the file defines what permissions are given to the groups. ie -rw-r--r-- means the owner can read and write while the group
 (Used in  servers mostly) and other can only read the given file.
 Day2: wrote my first shell script
+
+PERMISSIONS CODE: 421 ugoa
+--------------------------
+421 (what each switch is worth):
+  r = 4 (read)    w = 2 (write)    x = 1 (execute)
+
+UGO (who, and the order of the 3 digits):
+  u = User (the owner of the file)
+  g = Group (a team of users)
+  o = Others (everyone else)
+  a = All (u + g + o together; used with letters only)
+
+NUMBER METHOD: sets all 9 switches at once
+  one digit for each of u, g, o (add up r=4, w=2, x=1)
+  750 = rwx r-x ---  (u: 7=rwx, g: 5=r-x, o: 0=none)
+  604 = rw- --- r--  (u: 6=rw-, g: 0=none, o: 4=r--)
+  644 = rw- r-- r--  (u: 6=rw-, g: 4=r--, o: 4=r--)
+
+LETTER METHOD: changes only what I name
+  format: chmod WHO +/- WHAT file   (+ gives, - takes)
+  a-w = for all (u, g, o) remove write
+  g+w = give the group write
+  u+x = give the owner execute
+
+COMMON NUMBERS
+  644 = normal file | 600 = private | 755 = programs | 700 = mine alone
